@@ -178,7 +178,10 @@ function bookingCard(b) {
             try { loading('キャンセルしています…'); route(await api('cancel', { id: b.id })); }
             catch (e) { renderHome(); toast(e.message); }
           } }, 'キャンセル'))
-      : el('div', { class: 'muted', style: 'margin-top:8px' }, b.time ? '締め切りを過ぎたので、変更・キャンセルは LINE でご連絡ください' : '変更・キャンセルは LINE でご連絡ください'));
+      : el('div', { class: 'muted', style: 'margin-top:8px' },
+          b.time ? '締め切りを過ぎたので、変更・キャンセルは LINE でご連絡ください' : '変更・キャンセルは LINE でご連絡ください',
+          // 回数券のご予約だけ。1回券・体験などには出さない（2026-12-12 本人）
+          b.time && b.count > 1 ? el('div', { style: 'margin-top:4px' }, '※前日20時以降のキャンセルは、回数券1回分の消化となります') : null));
 }
 
 function renderHome() {
