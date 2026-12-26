@@ -245,7 +245,7 @@ function actions(l, when) {
     const types = (last && last.types) || [];
     const typeSel = el('select', { style: 'width:100%;margin-top:8px' }, el('option', { value: '' }, 'チケット種別を選ぶ'), types.map(t => el('option', { value: t }, t)));
     if (l.type && types.indexOf(l.type) >= 0) typeSel.value = l.type;
-    const methodSel = el('select', { style: 'width:100%;margin-top:8px' }, el('option', { value: '' }, '支払い方法を選ぶ'), ['カード', 'PayPay', '銀行振込'].map(m => el('option', { value: m }, m)));
+    const methodSel = el('select', { style: 'width:100%;margin-top:8px' }, el('option', { value: '' }, '支払い方法を選ぶ'), ['カード', 'PayPay', '現金', '銀行振込'].map(m => el('option', { value: m }, m)));
     const yes = await ask('お支払いを入れますか？', [
       el('div', { class: 'muted', style: 'margin-top:6px' }, l.name + ' 様　' + when),
       typeSel, methodSel,
